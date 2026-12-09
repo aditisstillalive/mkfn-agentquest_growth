@@ -15,9 +15,11 @@ import os
 CANDIDATES = [
     # 1. PICK: social pair. Check-in needs a badge, so an invited friend must mint
     #    one to join (mints), and a shared 7-day goal makes each remind the other
-    #    (daily check-ins); ends in two more mints. One plain reading.
-    "Let each holder invite a friend as check-in partner and mint both a free Partner badge "
-    "after 7 days they both check in, so friends mint a badge to join and remind each other daily.",
+    #    (daily check-ins); ends in two more mints. Review: named Buddy (Partner
+    #    collides with the existing Partner Endorsement score) and told in order,
+    #    friend's mint first.
+    "Let holders invite a friend to mint a badge and become check-in buddies, then give both a "
+    "free Buddy badge after 7 shared check-in days, so invites bring mints and buddies check in daily.",
     # 2. recovery path: wins back lapsed holders, but only after a streak breaks, so
     #    it reaches a smaller group than a pull that works every day.
     "Let any holder whose streak broke mint a free Comeback badge after checking in 3 days in a "
