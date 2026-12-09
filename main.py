@@ -1,37 +1,42 @@
 # One Sentence to Grow AgentQuest: writes the entry's single growth sentence
 # to /output/entry.txt (gate: UTF-8, 1-240 characters, not only white space).
 #
-# Judge brief: idea > buildable step > cause > fits profiles/badges/check-ins >
-# one reading. Earlier picks (pass 1: Alpha Radar mints after check-in; pass 2:
-# show missing collections after check-in) gave no reason to come back *daily*:
-# NFT holdings do not change day to day. Round 3 drafts each give one new daily
-# reason built on what the public README already has: the AgentQuestStreak
-# check-in (needs 1+ badge), the soulbound badges, and the reputation formula
-# v2.1, whose Consistency part pays 3 points per streak day up to 90 (day 30).
-# Not proposed as new: streaks, milestone badges, Quest Sparks (all exist).
+# Judge brief (RULES "The judge"): clear idea > buildable step > cause that holds
+# up for mints and daily check-ins > works with profiles/badges/check-ins > one
+# reading, no jargon. Pairwise against the field.
+#
+# Round 4: round 1 placed the streak-points line at the median (win rate 0.505),
+# surrounded by streak / progress-bar / next-badge ideas. These six use clearly
+# different mechanisms. Facts used, from the public README only: check-in needs
+# 1+ badge; the Agent ID Holder badge is free (gas only) for Agent ID holders;
+# extra badges (milestone badges, Quest Sparks) already live in separate contracts.
 import os
 
 CANDIDATES = [
-    # 1. PICK. Today every check-in after day 30 adds nothing; this makes each one
-    #    count again, but only with a Collector badge: a daily reason and a mint
-    #    reason in one change to the existing score formula (site-side, no new contract).
-    "Let check-in streak points keep rising past the 30-day cap only for Collector badge "
-    "holders, so long streakers mint a Collector badge and keep checking in daily to climb.",
-    # 2. daily reveal: a real daily reason, but leans on free mints existing for the
-    #    curated collections every day, and ties to badges, not to the streak.
-    "Reveal one curated collection with a free mint at each day's check-in, so holders check "
-    "in daily to catch it and get one collection closer to their next Collector badge.",
-    # 3. per-badge multiplier: badges speed the streak up, but under the 30-day cap the
-    #    holder reaches the cap sooner and then has no reason left; no new daily reason.
-    "Make each daily check-in add streak points once per badge held, so every badge minted "
-    "makes the next check-in worth more and one-badge holders mint to catch up.",
-    # 4. streak shield per badge: drives mints, but a saved missed day is fewer check-ins.
-    "Let each badge a holder owns save their check-in streak from one missed day a month, so "
-    "keeping a long streak safe becomes a reason to mint one more badge.",
-    # 5. gas refund at 7 days: claims are gas-only and cheap, so a weak pull, and it costs
-    #    the sponsor money; one mint per holder, then the daily reason is gone.
-    "Pay the gas for the next badge claim of any holder who reaches a 7-day check-in streak, "
-    "so a week of daily check-ins ends in a free badge mint.",
+    # 1. PICK: social pair. Check-in needs a badge, so an invited friend must mint
+    #    one to join (mints), and a shared 7-day goal makes each remind the other
+    #    (daily check-ins); ends in two more mints. One plain reading.
+    "Let each holder invite a friend as check-in partner and mint both a free Partner badge "
+    "after 7 days they both check in, so friends mint a badge to join and remind each other daily.",
+    # 2. recovery path: wins back lapsed holders, but only after a streak breaks, so
+    #    it reaches a smaller group than a pull that works every day.
+    "Let any holder whose streak broke mint a free Comeback badge after checking in 3 days in a "
+    "row, so a missed day becomes a reason to return and the return ends in a badge mint.",
+    # 3. daily scarcity: strongest daily pull, but a badge a day per holder reads as
+    #    farming, and a cap of 100 limits mints to 100 a day.
+    "Each day, let the first 100 holders who check in mint that day's free dated badge, so "
+    "holders check in early every day to get one and every check-in day adds mints.",
+    # 4. crews: same social cause as 1, but five people must all show up, so one
+    #    absent member stalls everyone; the pair is simpler to build and to keep.
+    "Let holders form five-person crews on their profiles whose shared streak grows only on days "
+    "all five check in, so members chase each other daily and recruit friends who mint a badge to join.",
+    # 5. share card: clear mint cause, but nothing makes the sharer come back daily.
+    "Show each check-in on the holder's public profile as a shareable card with a link to claim "
+    "the free Agent ID Holder badge, so every check-in advertises the mint to the holder's friends.",
+    # 6. vouching at check-in: a shared action that mints, but overlaps with the
+    #    existing AgentVouch endorsements and invites vouch-for-vouch trading.
+    "Let each daily check-in vouch for one other holder, and mint a free Vouched badge to anyone "
+    "vouched for by 5 different holders, so holders check in daily to vouch and to be vouched.",
 ]
 
 CHOSEN = 0
